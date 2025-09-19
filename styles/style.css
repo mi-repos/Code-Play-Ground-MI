@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+header {
+    background-color: #252526;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+header h1 i {
+    color: #4ec9b0;
+    margin-right: 10px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    background-color: #0e639c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #1177bb;
+}
+
+button i {
+    font-size: 0.9rem;
+}
+
+.layout-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.layout-controls button {
+    background-color: #3c3c3c;
+}
+
+.layout-controls button:hover {
+    background-color: #4f4f4f;
+}
+
+.playground {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 300px;
+    overflow: hidden;
+}
+
+.preview-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #3c3c3c;
+    background-color: white;
+}
+
+.editor-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    border-bottom: 1px solid #3c3c3c;
+    overflow: hidden;
+}
+
+.panel-header {
+    background-color: #2d2d2d;
+    padding: 8px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.panel-header span i {
+    margin-right: 8px;
+}
+
+.ai-indicator {
+    font-size: 0.8rem;
+    color: #4ec9b0;
+    padding: 2px 8px;
+    background-color: rgba(78, 201, 176, 0.1);
+    border-radius: 4px;
+}
+
+.code-editor {
+    flex: 1;
+    min-height: 100px;
+}
+
+#preview-frame {
+    flex: 1;
+    border: none;
+    background-color: white;
+}
+
+.ai-suggestions {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    background-color: #252526;
+    border: 1px solid #3c3c3c;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: none;
+    z-index: 100;
+}
+
+.suggestion-header {
+    padding: 10px 15px;
+    background-color: #2d2d2d;
+    border-bottom: 1px solid #3c3c3c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.suggestion-header button {
+    padding: 4px 8px;
+    background: none;
+    color: #ccc;
+}
+
+.suggestion-header button:hover {
+    background-color: #3c3c3c;
+}
+
+.suggestion-content {
+    padding: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 8px;
+    margin-bottom: 8px;
+    background-color: #2a2a2a;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.suggestion-item:hover {
+    background-color: #363636;
+}
+
+.suggestion-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .playground {
+        flex-direction: column;
+    }
+    
+    .preview-container {
+        border-left: none;
+        border-top: 1px solid #3c3c3c;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+    
+    .controls {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .ai-suggestions {
+        width: calc(100% - 40px);
+        right: 20px;
+    }
+}
+
+/* Layout variations */
+.vertical-layout .editor-container {
+    flex-direction: column;
+}
+
+.horizontal-layout .editor-container {
+    flex-direction: row;
+}
+
+.horizontal-layout .editor-panel {
+    border-bottom: none;
+    border-right: 1px solid #3c3c3c;
+}
+
+/* Responsive mode */
+.responsive-mode .preview-container {
+    max-width: 375px;
+    margin: 0 auto;
+    height: 667px;
+    margin-top: 20px;
+    border: 2px solid #3c3c3c;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Code editor theme */
+.ace-editor {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 14px;
+}
